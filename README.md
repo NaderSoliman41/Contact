@@ -1,6 +1,6 @@
 # Nader Soliman — Portfolio (contact version)
 
-Live: https://nadersoliman41.github.io/contact/
+Live: https://nadersoliman41.github.io/Contact/
 
 This page has no projects of its own. It loads the main portfolio
 (https://nadersoliman41.github.io/portfolio/) when it opens and adds the
