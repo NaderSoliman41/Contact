@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nader Soliman — Full-Stack Business Systems Developer</title>
+</head>
+<body style="margin:0;font:16px/1.5 system-ui,sans-serif;background:#0f2a2a;color:#f5efe2">
+  <p style="padding:32px">Loading…</p>
+  <script>
+  /* Contact copy of the portfolio.
+     It loads the live Upwork page from /portfolio/ (one source for all projects)
+     and adds the WhatsApp and call buttons. The number lives only in this repo. */
+  (async () => {
+    const SRC = '/portfolio/';
+    const PHONE = '201069001292';
+    const BUTTONS = `
+      <a id="whatsapp-btn" href="https://wa.me/${PHONE}" target="_blank" rel="noopener noreferrer"
+         class="outline-gold-btn px-5 py-3 rounded-lg text-[14.5px] font-semibold inline-flex items-center gap-2">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l1.65-4.95A8.5 8.5 0 1 1 8 19.4L3 21Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2L9 9.5Z"/></svg>
+        <span data-i18n="cta_whatsapp">WhatsApp</span>
+      </a>
+      <a id="call-btn" href="tel:+${PHONE}"
+         class="outline-gold-btn px-5 py-3 rounded-lg text-[14.5px] font-semibold inline-flex items-center gap-2">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+        <span data-i18n="cta_call">Call me</span>
+      </a>`;
+    const AFTER = `<script>
+      (function () {
+        try {
+          var L = {
+            en: { nav_upwork: 'Contact', hero_cta_primary: 'Hire me',
+                  cta_sub: 'Available for new projects. Based in Egypt (UTC+2), working in Arabic and English.',
+                  cta_btn_copy: 'Copy project brief', copied_msg: 'Brief copied, ready to paste into your message!',
+                  cta_whatsapp: 'WhatsApp', cta_call: 'Call me' },
+            ar: { nav_upwork: 'تواصل', hero_cta_primary: 'تواصل معايا',
+                  cta_sub: 'متاح لمشاريع جديدة. مقيم في مصر (UTC+2) وأعمل بالعربية والإنجليزية.',
+                  cta_btn_copy: 'نسخ وصف المشروع', copied_msg: 'تم نسخ الرسالة، جاهزة للصق!',
+                  cta_whatsapp: 'واتساب', cta_call: 'اتصل بيا' }
+          };
+          Object.assign(COPY.en, L.en); Object.assign(COPY.ar, L.ar); applyLanguage();
+        } catch (e) {}
+        /* <base> points at /portfolio/, so keep in-page #links on this page */
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          if (!a) return;
+          var id = a.getAttribute('href');
+          e.preventDefault();
+          if (id.length > 1) { var t = document.querySelector(id); if (t) t.scrollIntoView({ behavior: 'smooth' }); }
+          history.replaceState(null, '', location.pathname + id);
+        }, true);
+      })();
+    <\/script>`;
+    try {
+      const res = await fetch(SRC, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(res.status);
+      let html = await res.text();
+      html = html.replace(/<head([^>]*)>/i, '<head$1><base href="' + SRC + '">');
+      const i = html.indexOf('id="upwork-hire-btn"');
+      if (i > -1) {
+        const a = html.lastIndexOf('<a', i);
+        html = html.slice(0, a) + '<a style="display:none" ' + html.slice(a + 2);
+        const j = html.indexOf('</a>', i) + 4;
+        html = html.slice(0, j) + BUTTONS + html.slice(j);
+      }
+      html = html.replace(/<\/body>/i, AFTER + '</body>');
+      document.open(); document.write(html); document.close();
+    } catch (e) {
+      location.replace(SRC);
+    }
+  })();
+  </script>
+</body>
+</html>
